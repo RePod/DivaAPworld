@@ -12,7 +12,7 @@ env:
 
 jobs:
   tests:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Archipelago | Checkout
         uses: actions/checkout@v7.0.1
@@ -33,9 +33,10 @@ jobs:
           python-version: 3.13
           enable-cache: true
 
+      # gui deps just to run some unit tests...
       - name: Archipelago | Setup
         run: |
-          sudo apt install libcairo2-dev
+          sudo apt install -U libcairo2-dev
           uv venv
           uv pip install pip pytest pytest-subtests pytest-xdist
           #find -name requirements.txt | xargs -n1 uv pip install -r
