@@ -13,6 +13,11 @@ There are two goal conditions to select from:
 
 Reaching the goal condition unlocks the Goal Song. Beating the Goal Song completes your seed.
 
+Where to identify the Goal Song:
+- Client tab: Hover over the progress label in the bottom-right corner
+- Tracker tab: Hover over the progress label at the top
+- Tracker tab: If the goal condition is met it will be listed with a `GOAL` amount of checks
+
 ## What is required to play the game in Archipelago?
 
 Only the base game is required in order to play this game.

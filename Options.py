@@ -11,6 +11,7 @@ from Utils import is_iterable_except_str
 
 class MegaMixSongSet(ItemSet):
     """For options that expect songs, map IDs to their name before verify. 1 becomes Love is War [1]"""
+
     @staticmethod
     def song_id_to_name(song_id: int) -> str:
         candidates = [name for name, data in SONG_DATA.items() if data.songID == song_id]
@@ -194,7 +195,8 @@ class GoalSongs(MegaMixSongSet):
     - Difficulty options are ignored.
     - If a Goal Song is also in the Starting Inventory, it will not be chosen as a Goal Song.
 
-    Use "Export Datapackage" from the Archipelago Launcher and see the game's section for song item names and groups."""
+    Use "Export Datapackage" from the Archipelago Launcher and see the game's section for song item names and groups.
+    Song IDs are also accepted. Example: 1 for Love is War [1]"""
     display_name = "Goal Song"
 
 
@@ -215,7 +217,8 @@ class IncludeSongs(MegaMixSongSet):
     - Difficulty options are ignored for these songs.
     - If you want these songs immediately, use start_inventory instead.
 
-    Use "Export Datapackage" from the Archipelago Launcher and see the game's section for song item names and groups."""
+    Use "Export Datapackage" from the Archipelago Launcher and see the game's section for song item names and groups.
+    Song IDs are also accepted. Example: 1 for Love is War [1]"""
     display_name = "Include Songs"
 
 
@@ -223,7 +226,8 @@ class ExcludeSongs(MegaMixSongSet):
     """Songs listed here and not previously chosen as a Goal or Include will be excluded from being a part of the seed.
     This is recommended instead of exclude_locations which would allow songs to appear but with guaranteed filler checks.
 
-    Use "Export Datapackage" from the Archipelago Launcher and see the game's section for song item names and groups."""
+    Use "Export Datapackage" from the Archipelago Launcher and see the game's section for song item names and groups.
+    Song IDs are also accepted. Example: 1 for Love is War [1]"""
     display_name = "Exclude Songs"
     #default = {"-Archipelago Randomizer Enabled- [144]", "Ievan Polkka (Tutorial) [700]"}
 

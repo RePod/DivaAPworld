@@ -59,6 +59,13 @@ To find the names to use for YAML options such as `include_songs`:
 
 For example, *Love is War* would be `Love is War [1]`.
 
+Included (`include_songs`), Excluded (`exclude_songs`), and the Goal Song (`goal_song`) also accept songs by their ID: 
+```YAML
+include_songs: [1, "The World is Mine [2]", "3"]
+```
+
+Generic Archipelago options like `start_inventory` and plando require the full names.
+
 ### There are songs outside my specified difficulty settings
 Starting (`start_inventory`), Included (`include_songs`), and the Goal Song (`goal_song`) will *always* ignore difficulty settings.
 
