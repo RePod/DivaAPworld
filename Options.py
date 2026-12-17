@@ -1,4 +1,4 @@
-import typing
+from typing import Dict, Any
 
 from Options import Toggle, Range, Choice, ItemSet, OptionSet, PerGameCommonOptions, FreeText, Visibility, \
     OptionGroup, StartInventoryPool, OptionError
@@ -29,7 +29,7 @@ class MegaMixSongSet(ItemSet):
         return super().from_text(text)
 
     @classmethod
-    def from_any(cls, data: typing.Any):
+    def from_any(cls, data: Any):
         if is_iterable_except_str(data):
             for i, v in enumerate(data):
                 if type(v) is int or (type(v) is str and v.isdigit()):
@@ -79,7 +79,8 @@ class AllowMegaMixDLCSongs(Toggle):
 
 
 class DifficultyModeMin(Choice):
-    """Minimum difficulty that a song can be selected from."""
+    """Select songs that are in this difficulty and greater.
+    Note: All difficulties will be available in-game."""
     display_name = "Manual Difficulty Min"
     option_Easy = 0
     option_Normal = 1
@@ -90,13 +91,15 @@ class DifficultyModeMin(Choice):
 
 
 class DifficultyModeMax(DifficultyModeMin):
-    """Maximum difficulty that a song can be selected from."""
+    """Select songs that are in this difficulty and lower.
+    Note: All difficulties will be available in-game."""
     display_name = "Manual Difficulty Max"
     default = 4
 
 
 class DifficultyRatingMin(Choice):
-    """Ensures that at least one of the song's available difficulties have this star rating or higher
+    """Select songs that have a star rating of this or higher within the difficulty range.
+    Note: All difficulties will be available in-game.
     x5 = .5, Used since _5 causes issues"""
     display_name = "Manual Rating Min"
     option_one = 0
@@ -122,7 +125,8 @@ class DifficultyRatingMin(Choice):
 
 
 class DifficultyRatingMax(DifficultyRatingMin):
-    """Ensures that at least one of the song's available difficulties have this star rating or lower
+    """Select songs that have a star rating of this or lower within the difficulty range.
+    Note: All difficulties will be available in-game.
     x5 = .5, Used since _5 causes issues"""
     display_name = "Manual Rating Max"
     default = 14
@@ -331,3 +335,26 @@ class MegaMixOptions(PerGameCommonOptions):
     trap_percentage: TrapPercentage
     progressive_hp: ProgressiveHP
     start_inventory_from_pool: StartInventoryPool
+
+
+MegaMixPresets: Dict[str, Dict[str, Any]] = {
+    # A slightly shorter length with easier defaults and various option demos.
+    "First Time Player": {
+        "additional_song_count": 31,
+        "allow_megamix_dlc_songs": False,
+        "duplicate_song_percentage": 20, # Small demo for out-of-logic, more SAFEs
+        "exclude_songs": ["Ievan Polkka (Tutorial) [700]"], # Demo excludes (longest song, players forget where it is)
+        "goal_song": ["-Archipelago Randomizer Enabled- [144]"], # 30 seconds, quick, easy, thematical
+        "grade_needed": "Cheap",
+        "include_songs": ["I'll Miku-Miku You (For Reals) [28]"], # Demo includes (shortest song)
+        "non_local_items": ['Traps'],
+        "priority_locations": ["I'll Miku-Miku You (For Reals) [28]-0", "I'll Miku-Miku You (For Reals) [28]-1"], # Demo/partially avoid common issue of lots of boring finds due to lean location amount
+        "song_difficulty_max": "normal",
+        "song_difficulty_min": "easy",
+        "song_difficulty_rating_max": "four",
+        "song_difficulty_rating_min": "one",
+        "starting_song_count": 3,
+        "trap_percentage": 0,
+        #"traps_enabled": [], # Reinforce there are no traps
+    },
+}

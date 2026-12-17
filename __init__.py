@@ -7,7 +7,7 @@ import settings
 from rule_builder.rules import Has, HasFromListUnique
 
 #Local
-from .Options import MegaMixOptions, megamix_option_groups
+from .Options import MegaMixOptions, megamix_option_groups, MegaMixPresets
 from .Items import MegaMixSongItem, MegaMixFixedItem
 from .Locations import MegaMixLocation
 from .MegaMixCollection import MegaMixCollections
@@ -58,6 +58,7 @@ class MegaMixWebWorld(WebWorld):
     ]
     theme = "ocean"
     bug_report_page = "https://github.com/Cynichill/DivaAPworld/issues"
+    options_presets = MegaMixPresets
     option_groups = megamix_option_groups
 
 class MegaMixWorld(World):
