@@ -17,8 +17,8 @@ class TestWorstCaseEasyUp(MegaMixTestBase):
         "allow_megamix_dlc_songs": False,
         "song_difficulty_min": 'easy',
         "song_difficulty_max": 'easy',
-        "song_difficulty_rating_min": 'one',
-        "song_difficulty_rating_max": 'one',
+        "song_difficulty_rating_min": 10,
+        "song_difficulty_rating_max": 10,
     }
 
 class TestWorstCaseEasyDown(MegaMixTestBase):
@@ -29,8 +29,8 @@ class TestWorstCaseEasyDown(MegaMixTestBase):
         "allow_megamix_dlc_songs": False,
         "song_difficulty_min": 'easy',
         "song_difficulty_max": 'easy',
-        "song_difficulty_rating_min": '4x5',
-        "song_difficulty_rating_max": '4x5',
+        "song_difficulty_rating_min": 45,
+        "song_difficulty_rating_max": 45,
     }
 
 class TestWorstCaseExExtremeDown(MegaMixTestBase):
@@ -41,8 +41,8 @@ class TestWorstCaseExExtremeDown(MegaMixTestBase):
         "allow_megamix_dlc_songs": False,
         "song_difficulty_min": 'exextreme',
         "song_difficulty_max": 'exextreme',
-        "song_difficulty_rating_min": 'ten',
-        "song_difficulty_rating_max": 'ten',
+        "song_difficulty_rating_min": 100,
+        "song_difficulty_rating_max": 100,
     }
 
 class TestWorstCaseExExtremeUp(MegaMixTestBase):
@@ -54,6 +54,6 @@ class TestWorstCaseExExtremeUp(MegaMixTestBase):
         "allow_megamix_dlc_songs": False,
         "song_difficulty_min": 'exextreme',
         "song_difficulty_max": 'exextreme',
-        "song_difficulty_rating_min": 'seven',
-        "song_difficulty_rating_max": 'seven',
+        "song_difficulty_rating_min": 70,
+        "song_difficulty_rating_max": 70,
     }

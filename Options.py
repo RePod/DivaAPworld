@@ -97,43 +97,24 @@ class DifficultyModeMax(DifficultyModeMin):
     default = 4
 
 
-class DifficultyRatingMin(Choice):
-    """Select songs that have a star rating of this or higher within the difficulty range.
-    Note: All difficulties will be available in-game.
-    x5 = .5, Used since _5 causes issues"""
+class DifficultyRatingMin(Range):
+    """Select songs that have a star rating of this or higher within the difficulty range. Divided by 10, rounded to nearest .5.
+    Note: All difficulties will be available in-game."""
     display_name = "Manual Rating Min"
-    option_one = 0
-    option_1x5 = 1
-    option_two = 2
-    option_2x5 = 3
-    option_three = 4
-    option_3x5 = 5
-    option_four = 6
-    option_4x5 = 7
-    option_five = 8
-    option_5x5 = 9
-    option_six = 10
-    option_6x5 = 11
-    option_seven = 12
-    option_7x5 = 13
-    option_eight = 14
-    option_8x5 = 15
-    option_nine = 16
-    option_9x5 = 17
-    option_ten = 18
-    default = 0
+    range_start = 10
+    range_end = 100
+    default = 10
 
 
 class DifficultyRatingMax(DifficultyRatingMin):
-    """Select songs that have a star rating of this or lower within the difficulty range.
-    Note: All difficulties will be available in-game.
-    x5 = .5, Used since _5 causes issues"""
+    """Select songs that have a star rating of this or lower within the difficulty range. Divided by 10, rounded to nearest .5.
+    Note: All difficulties will be available in-game."""
     display_name = "Manual Rating Max"
-    default = 14
+    default = 80
 
 
 class ScoreGradeNeeded(Choice):
-    """Completing a song will require a grade of this value or higher in order to unlock items.
+    """Completing a song on any difficulty will require a grade of this value or higher in order to unlock items.
     Accuracy required is based on the song's difficulty (Easy, Normal, Hard, etc.)
     A Perfect requires a full combo, regardless of accuracy.
     A Cheap is completing a song with less than a Standard clear.

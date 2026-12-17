@@ -137,7 +137,9 @@ class MegaMixWorld(World):
             available_song_keys = self.mm_collection.get_songs_with_settings(bool(self.options.allow_megamix_dlc_songs.value), self.player_mod_ids, allowed_difficulties, lower_rating_threshold, higher_rating_threshold)
 
             available_song_keys = self.handle_plando(available_song_keys)
-            #print(f"{lower_rating_threshold}~{higher_rating_threshold}* {allowed_difficulties}", len(available_song_keys))
+
+            # Uncomment for filter condition before verifying pool size or expanding options
+            print(f"{lower_rating_threshold}~{higher_rating_threshold}*", allowed_difficulties, len(available_song_keys))
 
             # The minimum amount of songs to make an ok rando would be Starting Songs + 10 interim songs + Goal song.
             # - Interim songs being equal to max starting song count.
@@ -368,9 +370,8 @@ class MegaMixWorld(World):
         return max(1, floor(leek_count * multiplier))
 
     def get_difficulty_range(self) -> list[float]:
-        diff_ratings = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10]
-        minimum_difficulty = diff_ratings[self.options.song_difficulty_rating_min.value]
-        maximum_difficulty = diff_ratings[self.options.song_difficulty_rating_max.value]
+        minimum_difficulty = round(self.options.song_difficulty_rating_min.value / 10 * 2) / 2
+        maximum_difficulty = round(self.options.song_difficulty_rating_max.value / 10 * 2) / 2
 
         return [min(minimum_difficulty, maximum_difficulty), max(minimum_difficulty, maximum_difficulty)]
 
