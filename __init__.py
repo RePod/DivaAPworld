@@ -139,7 +139,7 @@ class MegaMixWorld(World):
             available_song_keys = self.handle_plando(available_song_keys)
 
             # Uncomment for filter condition before verifying pool size or expanding options
-            print(f"{lower_rating_threshold}~{higher_rating_threshold}*", allowed_difficulties, len(available_song_keys))
+            #print(f"{lower_rating_threshold}~{higher_rating_threshold}*", allowed_difficulties, len(available_song_keys))
 
             # The minimum amount of songs to make an ok rando would be Starting Songs + 10 interim songs + Goal song.
             # - Interim songs being equal to max starting song count.
