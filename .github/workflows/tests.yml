@@ -22,15 +22,6 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - name: Validate Tag for Release
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
-        run: |
-          LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
-          NEXT=${{ inputs.new_version }}
-          echo "$NEXT > $LATEST"
-          # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
-          dpkg --compare-versions "$NEXT" "gt" "$LATEST"
-    
       - name: Archipelago | Checkout
         uses: actions/checkout@v7.0.1
         with:
@@ -43,6 +34,23 @@ jobs:
             /worlds/apquest/
           sparse-checkout-cone-mode: false
 
+      # This needs to be after host.yaml is created (normally or empty) to avoid a deadlock.
+      - name: World | Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          path: worlds/megamix
+          fetch-depth: 0
+          
+      - name: Validate Tag for Release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
+        run: |
+          cd worlds/megamix
+          LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
+          NEXT=${{ inputs.new_version }}
+          echo "$NEXT > $LATEST"
+          # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
+          dpkg --compare-versions "$NEXT" "gt" "$LATEST"
+          
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -58,15 +66,9 @@ jobs:
           uv pip install pip pytest pytest-subtests pytest-xdist
           #find -name requirements.txt | xargs -n1 uv pip install -r
           # --append "WebHostLib/requirements.txt"
-          uv run python ModuleUpdate.py --yes --force 
+          uv run python ModuleUpdate.py --yes --force
           uv run cythonize -a -i _speedups.pyx
           uv run python Launcher.py --update_settings
-
-      # This needs to be after host.yaml is created (normally or empty) to avoid a deadlock.
-      - name: World | Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          path: worlds/megamix
 
       - name: Fuzzer | Setup
         uses: actions/checkout@v7.0.1
@@ -74,7 +76,7 @@ jobs:
           repository: Eijebong/Archipelago-fuzzer
           ref: ${{ env.UPSTREAM_REF_FUZZER }}
           path: fuzzer
-      
+
       - name: Fuzzer | Run
         run: |
           mv ./fuzzer/* .
@@ -86,9 +88,9 @@ jobs:
         with:
           name: fuzz_output
           path: fuzz_output/
-          
+
       - name: Fuzzer | Determinism
-        run: uv run python fuzz.py -g megamix -j 2 -r 10 -n 1 --hook hooks.determinism:Hook 
+        run: uv run python fuzz.py -g megamix -j 2 -r 10 -n 1 --hook hooks.determinism:Hook
 
       - name: World | Tests
         run: uv run pytest test/general worlds/megamix
@@ -99,7 +101,7 @@ jobs:
           cp "./Players/Templates/Hatsune Miku Project Diva Mega Mix+.yaml" .
           AP_VER=$(jq -r '.minimum_ap_version' worlds/megamix/archipelago.json)
           sed -Ei "s/(\s+version: )[0-9\.]+/\1$AP_VER/" "Hatsune Miku Project Diva Mega Mix+.yaml"
-            
+
       - name: Archipelago | Update archipelago.json
         run: PYTHONPATH=. uv run python worlds/megamix/.github/workflows/manifest.py
 
