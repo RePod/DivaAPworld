@@ -117,6 +117,8 @@ jobs:
             Hatsune Miku Project Diva Mega Mix+.yaml
 
       - name: Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
         run: |
           RELEASE_TAG=${{ inputs.new_version }}
