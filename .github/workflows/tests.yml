@@ -36,24 +36,8 @@ jobs:
             /worlds/apquest/
           sparse-checkout-cone-mode: false
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-        with:
-          version: "latest"
-          python-version: 3.13
-          enable-cache: true
-
-      # gui deps just to run some unit tests...
-      - name: Archipelago | Setup
-        run: |
-          #sudo apt install -U libcairo2-dev
-          uv venv
-          uv pip install pip pytest pytest-subtests pytest-xdist
-          #find -name requirements.txt | xargs -n1 uv pip install -r
-          # --append "WebHostLib/requirements.txt"
-          uv run python ModuleUpdate.py --yes --force
-          uv run cythonize -a -i _speedups.pyx
-          uv run python Launcher.py --update_settings
+      - name: Archipelago | Setup host.yaml
+        run: touch host.yaml
 
       # This needs to be after host.yaml is created (normally or empty) to avoid a deadlock.
       - name: World | Checkout
@@ -71,6 +55,25 @@ jobs:
           echo "$NEXT > $LATEST"
           # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
           dpkg --compare-versions "$NEXT" "gt" "$LATEST"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "latest"
+          python-version: 3.13
+          enable-cache: true
+
+      # gui deps just to run some unit tests...
+      - name: Archipelago | Setup
+        run: |
+          sudo apt install -U libcairo2-dev
+          uv venv
+          uv pip install pip pytest pytest-subtests pytest-xdist
+          #find -name requirements.txt | xargs -n1 uv pip install -r
+          # --append "WebHostLib/requirements.txt"
+          uv run python ModuleUpdate.py --yes --force
+          uv run cythonize -a -i _speedups.pyx
+          uv run python Launcher.py --update_settings
 
       - name: Fuzzer | Setup
         uses: actions/checkout@v7.0.1
