@@ -43,7 +43,7 @@ jobs:
 
       - name: Validate Tag
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
-        run:
+        run: |
           LATEST=$(git describe --tags --abbrev=0)
           NEXT=${{ inputs.new_version }}
           # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
