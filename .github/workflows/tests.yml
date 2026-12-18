@@ -36,6 +36,13 @@ jobs:
             /worlds/apquest/
           sparse-checkout-cone-mode: false
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "latest"
+          python-version: 3.13
+          enable-cache: true
+
       # gui deps just to run some unit tests...
       - name: Archipelago | Setup
         run: |
@@ -64,13 +71,6 @@ jobs:
           echo "$NEXT > $LATEST"
           # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
           dpkg --compare-versions "$NEXT" "gt" "$LATEST"
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-        with:
-          version: "latest"
-          python-version: 3.13
-          enable-cache: true
 
       - name: Fuzzer | Setup
         uses: actions/checkout@v7.0.1
