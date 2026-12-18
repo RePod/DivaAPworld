@@ -3,6 +3,14 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      tag_and_release:
+        description: 'Tag and Release'
+        type: boolean
+        default: false
+      new_version:
+        description: 'New Version'
+        type: string
   schedule:
     - cron: "0 0 * * 0"
 
@@ -32,6 +40,14 @@ jobs:
           version: "latest"
           python-version: 3.13
           enable-cache: true
+          
+      - name: Validate Tag
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
+        run:
+          LATEST=$(git describe --tags --abbrev=0)
+          NEXT=${{ inputs.new_version }}
+          # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
+          dpkg --compare-versions "$NEXT" "gt" "$LATEST"
 
       # gui deps just to run some unit tests...
       - name: Archipelago | Setup
