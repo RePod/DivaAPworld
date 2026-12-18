@@ -44,7 +44,7 @@ jobs:
       - name: Validate Tag
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
         run: |
-          LATEST=$(git describe --tags --abbrev=0)
+          LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
           NEXT=${{ inputs.new_version }}
           # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
           dpkg --compare-versions "$NEXT" "gt" "$LATEST"
