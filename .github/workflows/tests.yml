@@ -8,9 +8,6 @@ on:
         description: 'Tag and Release'
         type: boolean
         default: false
-      new_version:
-        description: 'New Version'
-        type: string
   schedule:
     - cron: "0 0 * * 0"
 
@@ -51,8 +48,8 @@ jobs:
         run: |
           cd worlds/megamix
           LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
-          NEXT=${{ inputs.new_version }}
-          echo "$NEXT > $LATEST"
+          NEXT=$(jq ".world_version" archipelago.json)
+          echo "Manifest: $NEXT > Latest tag: $LATEST"
           # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
           dpkg --compare-versions "$NEXT" "gt" "$LATEST"
 
@@ -129,7 +126,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
         run: |
-          gh release create "${{ inputs.new_version }}" \
+          RELEASE_VERSION=$(jq ".world_version" archipelago.json)
+          gh release create "$RELEASE_VERSION" \
             --repo="$GITHUB_REPOSITORY" \
             --generate-notes \
             --fail-on-no-commits \
