@@ -48,7 +48,7 @@ jobs:
         run: |
           cd worlds/megamix
           LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
-          NEXT=$(jq ".world_version" archipelago.json)
+          NEXT=$(jq -r ".world_version" archipelago.json)
           echo "Manifest: $NEXT > Latest tag: $LATEST"
           # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
           dpkg --compare-versions "$NEXT" "gt" "$LATEST"
@@ -126,7 +126,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
         run: |
-          RELEASE_VERSION=$(jq ".world_version" archipelago.json)
+          RELEASE_VERSION=$(jq -r ".world_version" archipelago.json)
           gh release create "$RELEASE_VERSION" \
             --repo="$GITHUB_REPOSITORY" \
             --generate-notes \
