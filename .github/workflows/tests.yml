@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_and_release:
-        description: 'Tag and Release'
+        description: 'Create Release using manifest version'
         type: boolean
         default: false
   schedule:
