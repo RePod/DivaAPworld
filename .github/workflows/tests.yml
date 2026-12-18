@@ -27,6 +27,7 @@ jobs:
         run: |
           LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
           NEXT=${{ inputs.new_version }}
+          echo "$NEXT > $LATEST"
           # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
           dpkg --compare-versions "$NEXT" "gt" "$LATEST"
     
@@ -124,5 +125,6 @@ jobs:
           gh release create "${{ inputs.new_version }}" \
             --repo="$GITHUB_REPOSITORY" \
             --generate-notes \
+            --fail-on-no-commits \
             megamix.apworld \
             "Hatsune Miku Project Diva Mega Mix+.yaml"
