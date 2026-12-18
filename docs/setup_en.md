@@ -10,6 +10,8 @@
 ## First Time Setup
 This is a minimal mod setup. **Mod managers are used at your discretion.**
 
+Running the mod on Linux/Proton is supported but ensure DivaModLoader is installed properly.
+
 1. [Install DivaModLoader.](https://github.com/blueskythlikesclouds/DivaModLoader?tab=readme-ov-file#installation)
 2. Download and extract the Archipelago Mod listed under [Requirements.](#requirements)
 3. Place the extracted `ArchipelagoMod` folder into the `mods` folder. 
@@ -42,7 +44,13 @@ Hatsune Miku Project DIVA Mega Mix Plus\
    - `megamix_mod_data: '{"MyFirstSongPack":[["MyFirstSong",144,224]]}'`
    - If the line ends with `: 50` or similar, remove it.
 
-Linux users that experience clipboard issues *may* need to run the Archipelago Launcher and JSON Generator through a command line to get the output there.
+Linux users that experience clipboard issues should either use the Save button or run the Archipelago Launcher from a command line to get the output there.
+
+The **New Classics IDs** button provides a YAML-ready list of song IDs from selected packs that have console/mixed charts. This can be used to limit the song pool:
+
+```YAML
+include_songs: [1, 2, 3, 144]
+```
 
 ## Troubleshooting
 
