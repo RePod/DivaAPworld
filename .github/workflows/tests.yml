@@ -22,6 +22,14 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
+      - name: Validate Tag for Release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
+        run: |
+          LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
+          NEXT=${{ inputs.new_version }}
+          # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
+          dpkg --compare-versions "$NEXT" "gt" "$LATEST"
+    
       - name: Archipelago | Checkout
         uses: actions/checkout@v7.0.1
         with:
@@ -40,14 +48,6 @@ jobs:
           version: "latest"
           python-version: 3.13
           enable-cache: true
-
-      - name: Validate Tag
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
-        run: |
-          LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
-          NEXT=${{ inputs.new_version }}
-          # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
-          dpkg --compare-versions "$NEXT" "gt" "$LATEST"
 
       # gui deps just to run some unit tests...
       - name: Archipelago | Setup
@@ -115,3 +115,15 @@ jobs:
           path: |
             megamix.apworld
             Hatsune Miku Project Diva Mega Mix+.yaml
+
+      - name: Release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
+        run: |
+          RELEASE_TAG=${{ inputs.new_version }}
+          gh release create "$RELEASE_TAG" \
+            --repo="$GITHUB_REPOSITORY" \
+            --title="$TITLE" \
+            --target=main \
+            --generate-notes \
+            megamix.apworld \
+            "Hatsune Miku Project Diva Mega Mix+.yaml"
