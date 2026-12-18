@@ -121,5 +121,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
         run: |
-          gh release create "${{ inputs.new_version }}" --generate-notes \
-            megamix.apworld "Hatsune Miku Project Diva Mega Mix+.yaml"
+          gh release create "${{ inputs.new_version }}" \
+            --repo="$GITHUB_REPOSITORY" \
+            --generate-notes \
+            megamix.apworld \
+            "Hatsune Miku Project Diva Mega Mix+.yaml"
