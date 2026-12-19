@@ -26,6 +26,7 @@ jobs:
 
   test:
     uses: ./.github/workflows/tests.yml
+    needs: valid-ver
 
   release:
     runs-on: ubuntu-latest
