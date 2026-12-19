@@ -5,6 +5,8 @@ on:
 jobs:
   valid-ver:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.validate.outputs.version }}
 
     steps:
       - name: World | Checkout
@@ -14,6 +16,7 @@ jobs:
           fetch-depth: 0
 
       - name: Validate manifest version for release
+        id: validate
         run: |
           cd worlds/megamix
           LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
