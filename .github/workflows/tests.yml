@@ -2,14 +2,9 @@ name: tests
 on:
   push:
   pull_request:
-  workflow_dispatch:
-    inputs:
-      tag_and_release:
-        description: 'Create Release using manifest version'
-        type: boolean
-        default: false
   schedule:
     - cron: "0 0 * * 0"
+  workflow_call:
 
 env:
   UPSTREAM_REF_FUZZER: '0.7.0'
@@ -18,8 +13,7 @@ env:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # TODO: split off tag/release creation
+
     steps:
       - name: Archipelago | Checkout
         uses: actions/checkout@v7.0.1
@@ -42,16 +36,6 @@ jobs:
         with:
           path: worlds/megamix
           fetch-depth: 0
-
-      - name: Validate Tag for Release
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
-        run: |
-          cd worlds/megamix
-          LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
-          NEXT=$(jq -r ".world_version" archipelago.json)
-          echo "Manifest: $NEXT > Latest tag: $LATEST"
-          # Fine... as long as this runs on a Debian/Ubuntu base. Exits 1 on fail.
-          dpkg --compare-versions "$NEXT" "gt" "$LATEST"
 
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
@@ -120,16 +104,3 @@ jobs:
           path: |
             megamix.apworld
             Hatsune Miku Project Diva Mega Mix+.yaml
-
-      - name: Release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_and_release }}
-        run: |
-          RELEASE_VERSION=$(jq -r ".world_version" worlds/megamix/archipelago.json)
-          gh release create "$RELEASE_VERSION" \
-            --repo="$GITHUB_REPOSITORY" \
-            --generate-notes \
-            --fail-on-no-commits \
-            megamix.apworld \
-            "Hatsune Miku Project Diva Mega Mix+.yaml"
