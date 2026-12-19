@@ -1,6 +1,10 @@
 name: release
 on:
   workflow_dispatch:
+    draft:
+      description: 'Draft instead of publish'
+      required: false
+      type: boolean
 
 jobs:
   valid-ver:
@@ -44,7 +48,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: artifact-apworld
-      
+
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -54,5 +58,6 @@ jobs:
             --repo="$GITHUB_REPOSITORY" \
             --generate-notes \
             --fail-on-no-commits \
-            megamix.apworld \
-            "Hatsune Miku Project Diva Mega Mix+.yaml"
+            ${{ inputs.draft && '--draft' || '' }} \
+            'megamix.apworld#APWorld' \
+            "Hatsune Miku Project Diva Mega Mix+.yaml#Template YAML"
