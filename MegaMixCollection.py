@@ -143,26 +143,40 @@ class MegaMixCollections:
         return filtered_list
 
     def get_item_name_groups(self) -> dict[str, set]:
-        base_songs = {name: data for name, data in self.song_items.items() if not data.modded}
         groups = {
-            "BaseSongs": {name for name, data in base_songs.items() if not data.DLC},
-            "DLCSongs": {name for name, data in base_songs.items() if data.DLC},
+            "BaseSongs": set(),
+            "DLCSongs": set(),
 
-            "MikuSongs": {name for name, data in base_songs.items() if "Hatsune Miku" in data.singers},
-            "RinSongs": {name for name, data in base_songs.items() if "Kagamine Rin" in data.singers},
-            "LenSongs": {name for name, data in base_songs.items() if "Kagamine Len" in data.singers},
-            "LukaSongs": {name for name, data in base_songs.items() if "Megurine Luka" in data.singers},
-            "KAITOSongs": {name for name, data in base_songs.items() if "KAITO" in data.singers},
-            "MEIKOSongs": {name for name, data in base_songs.items() if "MEIKO" in data.singers},
+            "MikuSongs": set(),
+            "RinSongs": set(),
+            "LenSongs": set(),
+            "LukaSongs": set(),
+            "KAITOSongs": set(),
+            "MEIKOSongs": set(),
 
-            "Grasssanity": {name for name,data in base_songs.items() if data.songID in grasssanity},
+            "ModdedSongs": set(),
+            "Grasssanity": set(),
 
-            "Traps": self.trap_items.keys()
+            "Traps": set(self.trap_items),
         }
 
-        # Experimental since all players share this group. Filtered in handle_plando.
-        modded = {name for name, data in self.song_items.items() if data.modded}
-        if modded: # test_groups::TestNameGroups::test_item_name_groups_not_empty
-            groups.update({"ModdedSongs": modded})
+        for name, data in self.song_items.items():
+            # Experimental since all players share this group. Filtered in handle_plando.
+            if data.modded:
+                groups["ModdedSongs"].add(name)
+                continue
 
-        return groups
+            if data.DLC:
+                groups["DLCSongs"].add(name)
+            else:
+                groups["BaseSongs"].add(name)
+
+            if data.songID in grasssanity:
+                groups["Grasssanity"].add(name)
+
+            # Not the cheapest solution but hear me out.
+            for singer in data.singers:
+                groups[f"{singer.split()[-1]}Songs"].add(name)
+
+        # test_groups::TestNameGroups::test_item_name_groups_not_empty
+        return {group: items for group, items in groups.items() if items}
