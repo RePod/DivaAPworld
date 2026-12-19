@@ -1,10 +1,11 @@
 name: release
 on:
   workflow_dispatch:
-    draft:
-      description: 'Draft instead of publish'
-      required: false
-      type: boolean
+    inputs:
+      draft:
+        description: 'Draft instead of publish'
+        required: false
+        type: boolean
 
 jobs:
   valid-ver:
