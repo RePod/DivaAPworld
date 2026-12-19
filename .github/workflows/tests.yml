@@ -4,6 +4,7 @@ on:
   pull_request:
   schedule:
     - cron: "0 0 * * 0"
+  workflow_call:
 
 env:
   UPSTREAM_REF_FUZZER: '0.7.0'
