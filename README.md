@@ -20,7 +20,7 @@ git clone https://github.com/ArchipelagoMW/Archipelago
 # Other worlds will not be available for code reference
 # The Archipelago clone can be updated/branched as needed
 cd Archipelago
-git sparse-checkout set --no-cone "/*" "!/worlds/*/" "/worlds/apquest/" "/worlds/generic/"
+git sparse-checkout set --no-cone "/*" "!/worlds/*/" "/worlds/apquest/" "/worlds/generic/" "/worlds/_bizhawk/"
 cd ..
 
 # Replace with your fork
