@@ -319,8 +319,7 @@ class MegaMixOptions(PerGameCommonOptions):
 
 
 MegaMixPresets: Dict[str, Dict[str, Any]] = {
-    # A slightly shorter length with easier defaults and various option demos.
-    "First Time Player": {
+    "First Time Player": { # A slightly shorter length with easier defaults and various option demos.
         "additional_song_count": 31,
         "allow_megamix_dlc_songs": False,
         "duplicate_song_percentage": 20, # Small demo for out-of-logic, more SAFEs
@@ -337,5 +336,14 @@ MegaMixPresets: Dict[str, Dict[str, Any]] = {
         "starting_song_count": 3,
         "trap_percentage": 0,
         #"traps_enabled": [], # Reinforce there are no traps
+    },
+    "Trap Lover": { # Maximize presence of traps in the pool with a hint of Prog HP
+        "duplicate_song_percentage": 0,
+        "goal_mode": "percentage",
+        "non_local_items": ['Traps'],
+        "progressive_hp": 10,
+        "start_inventory_from_pool": {"Progressive HP": 4}, # Demo finer Prog HP control
+        "starting_song_count": 10,
+        "trap_percentage": 100,
     },
 }
