@@ -81,7 +81,7 @@ class AllowMegaMixDLCSongs(Toggle):
 class DifficultyModeMin(Choice):
     """Select songs that are in this difficulty and greater.
     Note: All difficulties will be available in-game."""
-    display_name = "Manual Difficulty Min"
+    display_name = "Difficulty Min"
     option_Easy = 0
     option_Normal = 1
     option_Hard = 2
@@ -93,14 +93,14 @@ class DifficultyModeMin(Choice):
 class DifficultyModeMax(DifficultyModeMin):
     """Select songs that are in this difficulty and lower.
     Note: All difficulties will be available in-game."""
-    display_name = "Manual Difficulty Max"
+    display_name = "Difficulty Max"
     default = 4
 
 
 class DifficultyRatingMin(Range):
     """Select songs that have a star rating of this or higher within the difficulty range. Divided by 10, rounded to nearest .5.
     Note: All difficulties will be available in-game."""
-    display_name = "Manual Rating Min"
+    display_name = "Star Rating Min"
     range_start = 10
     range_end = 100
     default = 10
@@ -109,7 +109,7 @@ class DifficultyRatingMin(Range):
 class DifficultyRatingMax(DifficultyRatingMin):
     """Select songs that have a star rating of this or lower within the difficulty range. Divided by 10, rounded to nearest .5.
     Note: All difficulties will be available in-game."""
-    display_name = "Manual Rating Max"
+    display_name = "Star Rating Max"
     default = 80
 
 
