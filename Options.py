@@ -1,4 +1,4 @@
-from typing import Dict, Any
+from typing import Any
 
 from Options import Toggle, Range, Choice, ItemSet, OptionSet, PerGameCommonOptions, FreeText, Visibility, \
     OptionGroup, StartInventoryPool, OptionError
@@ -318,7 +318,7 @@ class MegaMixOptions(PerGameCommonOptions):
     start_inventory_from_pool: StartInventoryPool
 
 
-MegaMixPresets: Dict[str, Dict[str, Any]] = {
+MegaMixPresets: dict[str, dict[str, Any]] = {
     "First Time Player": { # A slightly shorter length with easier defaults and various option demos.
         "additional_song_count": 31,
         "allow_megamix_dlc_songs": False,
