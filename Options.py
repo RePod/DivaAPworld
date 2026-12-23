@@ -326,7 +326,7 @@ MegaMixPresets: Dict[str, Dict[str, Any]] = {
         "duplicate_song_percentage": 20, # Small demo for out-of-logic, more SAFEs
         "exclude_songs": ["Ievan Polkka (Tutorial) [700]"], # Demo excludes (longest song, players forget where it is)
         "goal_song": ["-Archipelago Randomizer Enabled- [144]"], # 30 seconds, quick, easy, thematical
-        "grade_needed": ScoreGradeNeeded.option_Cheap,
+        "grade_needed": "cheap",
         "include_songs": ["I'll Miku-Miku You (For Reals) [28]"], # Demo includes (shortest song)
         "non_local_items": ['Traps'],
         "priority_locations": ["I'll Miku-Miku You (For Reals) [28]-0", "I'll Miku-Miku You (For Reals) [28]-1"], # Demo/partially avoid common issue of lots of boring finds due to lean location amount
