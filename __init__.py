@@ -110,7 +110,6 @@ class MegaMixWorld(World):
             from .SymbolFixer import format_song_name
             from .Items import SongData
             remap = slot_data.get("modRemap", {})
-            print(len(str(slot_data)))
             for pack, items in slot_data.get("modData", {}).items():
                 for name, song_id in items:
                     formatted_name = format_song_name(name, song_id)
