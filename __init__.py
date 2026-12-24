@@ -110,6 +110,7 @@ class MegaMixWorld(World):
             from .SymbolFixer import format_song_name
             from .Items import SongData
             remap = slot_data.get("modRemap", {})
+            print(len(str(slot_data)))
             for pack, items in slot_data.get("modData", {}).items():
                 for name, song_id in items:
                     formatted_name = format_song_name(name, song_id)
@@ -398,20 +399,18 @@ class MegaMixWorld(World):
             goal_key = "locWinCount"
             goal_val = self.get_loc_win_count()
 
-        # Only keep relevant packs and songs in slot data for YAMLless UT support in generate_early()
-        # TODO?: json+zlib+b64/85 can save ~25 to 50% in a typical to worst case with decompression during UT regen
-        compressed_mod_data = {
-            pack: [[song[0], song[1]] for song in songs if song[1] in self.final_song_ids]
-            for pack, songs in self.player_mod_data.items()
-            if any(song[1] in self.final_song_ids for song in songs)
-        }
-
         return {
             goal_key: goal_val,
             "victoryID": self.victory_song_id,
             "finalSongIDs": self.final_song_ids,
             "scoreGradeNeeded": self.options.grade_needed.value,
-            "modData": compressed_mod_data,
+            "modData": {
+                # Only keep relevant packs and songs in slot data for YAMLless UT support in generate_early()
+                # TODO?: json+zlib+b64/85 can save ~25 to 50% in a typical to worst case with decompression during UT regen
+                pack: [[song[0], song[1]] for song in songs if song[1] in self.final_song_ids]
+                for pack, songs in self.player_mod_data.items()
+                if any(song[1] in self.final_song_ids for song in songs)
+            },
             "modRemap": self.player_mod_remap,
             "progHP": self.prog_hp_added,
         }
